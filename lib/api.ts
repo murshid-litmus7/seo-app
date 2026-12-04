@@ -1,4 +1,6 @@
 
+import { cache } from "react";
+
 const BASE_URL = "https://jsonplaceholder.typicode.com";
 
 export interface Post {
@@ -8,7 +10,7 @@ export interface Post {
   body: string;
 }
 
-export async function getPosts(): Promise<Post[]> {
+export const getPosts = cache(async (): Promise<Post[]> => {
   const response = await fetch(`${BASE_URL}/posts`, {
     next: { revalidate: 3600 },
   });
@@ -18,11 +20,9 @@ export async function getPosts(): Promise<Post[]> {
   }
 
   return response.json();
-}
+});
 
-export async function getPost(
-  id: string
-): Promise<Post | null> {
+export const getPost = cache(async (id: string): Promise<Post | null> => {
   const response = await fetch(`${BASE_URL}/posts/${id}`, {
     next: { revalidate: 3600 },
   });
@@ -34,4 +34,4 @@ export async function getPost(
   const post: Post = await response.json();
 
   return post.id ? post : null;
-}
+});

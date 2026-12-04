@@ -1,4 +1,5 @@
 
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getPosts } from "@/lib/api";
@@ -18,33 +19,17 @@ export async function generateMetadata({
   const { page } = await searchParams;
   const currentPage = Math.max(1, Number(page) || 1);
 
-  const posts = await getPosts();
-
   return {
     title: `Articles - Page ${currentPage}`,
-    description: `Explore articles on NextBlog. Browse ${
-      posts.length
-    } interesting posts, currently viewing page ${currentPage}.`,
-    openGraph: {
-      title: `NextBlog Articles - Page ${currentPage}`,
-      description:
-        "Discover interesting stories and articles on NextBlog.",
-      type: "website",
-    },
-    alternates: {
-      canonical: `/posts?page=${currentPage}`,
-    },
+    description: `Explore interesting articles on NextBlog. Currently viewing page ${currentPage}.`,
   };
 }
 
-export default async function PostsPage({ searchParams }: Props) {
+async function PostsContent({ searchParams }: Props) {
   const { page } = await searchParams;
-
   const posts = await getPosts();
 
-  const totalPages = Math.ceil(
-    posts.length / POSTS_PER_PAGE
-  );
+  const totalPages = Math.ceil(posts.length / POSTS_PER_PAGE);
 
   const currentPage = Math.min(
     totalPages,
@@ -59,15 +44,7 @@ export default async function PostsPage({ searchParams }: Props) {
   );
 
   return (
-    <div className="container content-page">
-      <span className="eyebrow">OUR BLOG</span>
-
-      <h1>Explore Articles</h1>
-
-      <p className="page-description">
-        Discover interesting stories, ideas, and inspiration.
-      </p>
-
+    <>
       <div className="posts-grid">
         {currentPosts.map((post) => (
           <PostCard key={post.id} post={post} />
@@ -91,6 +68,24 @@ export default async function PostsPage({ searchParams }: Props) {
           </Link>
         )}
       </div>
+    </>
+  );
+}
+
+export default function PostsPage({ searchParams }: Props) {
+  return (
+    <div className="container content-page">
+      <span className="eyebrow">OUR BLOG</span>
+
+      <h1>Explore Articles</h1>
+
+      <p className="page-description">
+        Discover interesting stories, ideas, and inspiration.
+      </p>
+
+      <Suspense fallback={<p>Loading articles...</p>}>
+        <PostsContent searchParams={searchParams} />
+      </Suspense>
     </div>
   );
 }
