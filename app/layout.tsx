@@ -29,6 +29,10 @@ export const metadata: Metadata = {
   verification: {
     google: "r2kujljBuO9luZASW6FORFR-9ohvjHkhaMF-t1zVD-w",
   },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
