@@ -4,18 +4,20 @@ import { getPosts } from "@/lib/api";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const siteUrl =
         process.env.SITE_URL ||
-        "http://localhost:3000";
+        "https://seo-app-virid.vercel.app/";
 
     const posts = await getPosts();
 
     const staticPages: MetadataRoute.Sitemap = [
         {
             url: siteUrl,
+            lastModified: new Date(),
             changeFrequency: "weekly",
             priority: 1,
         },
         {
             url: `${siteUrl}/about`,
+            lastModified: new Date(),
             changeFrequency: "monthly",
             priority: 0.7,
         },

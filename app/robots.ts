@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 export default function robots(): MetadataRoute.Robots {
     const siteUrl =
         process.env.SITE_URL ||
-        "http://localhost:3000";
+        "https://seo-app-virid.vercel.app/";
 
     return {
         rules: {
