@@ -26,6 +26,9 @@ export const metadata: Metadata = {
     description: "Discover interesting stories and articles.",
     type: "website",
   },
+  verification: {
+    google: "r2kujljBuO9luZASW6FORFR-9ohvjHkhaMF-t1zVD-w",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
